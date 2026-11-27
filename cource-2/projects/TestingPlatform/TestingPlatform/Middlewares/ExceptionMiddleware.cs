@@ -5,7 +5,7 @@ namespace practice.Middlewares;
 /// <summary>
 /// Промежуточное ПО перехвата исключений.
 /// </summary>
-public class ExceptionMiddleware(RequestDelegate next)
+public class ExceptionMiddleware(RequestDelegate next, ILogger<ExceptionMiddleware> logger)
 {
     public async Task InvokeAsync(HttpContext httpContext)
     {
@@ -15,6 +15,7 @@ public class ExceptionMiddleware(RequestDelegate next)
         }
         catch (Exception exception)
         {
+            logger.LogError(exception, "Exception: {Message}", exception.Message);
             var errorCodeResponse = exception switch
             {
                 InvalidOperationException exc => new CodeAndMessage(StatusCodes.Status400BadRequest, exc.Message),
@@ -36,3 +37,4 @@ public class ExceptionMiddleware(RequestDelegate next)
 
     private record struct CodeAndMessage(int HttpStatusCode, string Message);
 }
+

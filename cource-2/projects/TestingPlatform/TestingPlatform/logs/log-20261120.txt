@@ -1,0 +1,141 @@
+2026-11-20 17:04:19.205 +03:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2026-11-20 17:04:19.244 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2026-11-20 17:04:19.251 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2026-11-20 17:04:19.263 +03:00 [INF] No migrations were applied. The database is already up to date.
+2026-11-20 17:04:19.548 +03:00 [INF] Now listening on: https://localhost:7002
+2026-11-20 17:04:19.549 +03:00 [INF] Now listening on: http://localhost:5041
+2026-11-20 17:04:19.636 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-11-20 17:04:19.636 +03:00 [INF] Hosting environment: Development
+2026-11-20 17:04:19.637 +03:00 [INF] Content root path: D:\code theory and practice\portfolio\cource-2\projects\TestingPlatform\TestingPlatform
+2026-11-20 17:04:19.899 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7002/swagger/index.html - null null
+2026-11-20 17:04:20.020 +03:00 [ERR] An unhandled exception has occurred while executing the request.
+System.MissingMethodException: Method not found: 'Void System.Text.Json.Serialization.Metadata.JsonObjectInfoValues`1.set_ObjectCreator(System.Func`1<!0>)'.
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIOptionsJsonContext.Create_ConfigObject(JsonSerializerOptions options)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIOptionsJsonContext.global::System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver.GetTypeInfo(Type type, JsonSerializerOptions options)
+   at System.Text.Json.JsonSerializerOptions.GetTypeInfoNoCaching(Type type)
+   at System.Text.Json.JsonSerializerOptions.CachingContext.CreateCacheEntry(Type type, CachingContext context)
+--- End of stack trace from previous location ---
+   at System.Text.Json.JsonSerializerOptions.CachingContext.CacheEntry.GetResult()
+   at System.Text.Json.JsonSerializerOptions.CachingContext.GetOrAddTypeInfo(Type type, Boolean fallBackToNearestAncestorType)
+   at System.Text.Json.JsonSerializerOptions.GetTypeInfoInternal(Type type, Boolean ensureConfigured, Nullable`1 ensureNotNull, Boolean resolveIfMutable, Boolean fallBackToNearestAncestorType)
+   at System.Text.Json.JsonSerializerOptions.GetTypeInfo(Type type)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIOptionsJsonContext.get_ConfigObject()
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.GetIndexArguments()
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.RespondWithIndexHtml(HttpResponse response)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-11-20 17:04:20.081 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7002/swagger/index.html - 500 null text/html; charset=utf-8 191.2302ms
+2026-11-20 17:04:20.090 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7002/_framework/aspnetcore-browser-refresh.js - null null
+2026-11-20 17:04:20.090 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7002/_vs/browserLink - null null
+2026-11-20 17:04:20.101 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7002/_framework/aspnetcore-browser-refresh.js - 200 14935 application/javascript; charset=utf-8 10.9414ms
+2026-11-20 17:04:20.137 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7002/_vs/browserLink - 200 null text/javascript; charset=UTF-8 46.7624ms
+2026-11-20 17:04:20.190 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7002/favicon.ico - null null
+2026-11-20 17:04:20.201 +03:00 [INF] HTTP GET /favicon.ico responded 404 in 2.8728 ms
+2026-11-20 17:04:20.206 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7002/favicon.ico - 404 0 null 15.8133ms
+2026-11-20 17:04:20.210 +03:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET https://localhost:7002/favicon.ico, Response status code: 404
+2026-11-20 17:06:46.872 +03:00 [INF] Executed DbCommand (15ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2026-11-20 17:06:46.911 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2026-11-20 17:06:46.920 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2026-11-20 17:06:46.937 +03:00 [INF] No migrations were applied. The database is already up to date.
+2026-11-20 17:06:47.101 +03:00 [INF] Now listening on: https://localhost:7002
+2026-11-20 17:06:47.102 +03:00 [INF] Now listening on: http://localhost:5041
+2026-11-20 17:06:47.133 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-11-20 17:06:47.134 +03:00 [INF] Hosting environment: Development
+2026-11-20 17:06:47.135 +03:00 [INF] Content root path: D:\code theory and practice\portfolio\cource-2\projects\TestingPlatform\TestingPlatform
+2026-11-20 17:06:47.920 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7002/swagger/index.html - null null
+2026-11-20 17:06:48.088 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7002/swagger/index.html - 200 null text/html;charset=utf-8 174.424ms
+2026-11-20 17:06:48.203 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7002/_framework/aspnetcore-browser-refresh.js - null null
+2026-11-20 17:06:48.203 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7002/_vs/browserLink - null null
+2026-11-20 17:06:48.209 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7002/_framework/aspnetcore-browser-refresh.js - 200 14935 application/javascript; charset=utf-8 6.7289ms
+2026-11-20 17:06:48.239 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7002/_vs/browserLink - 200 null text/javascript; charset=UTF-8 36.401ms
+2026-11-20 17:06:48.276 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7002/swagger/v1/swagger.json - null null
+2026-11-20 17:06:48.304 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7002/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 28.1397ms
+2026-11-20 17:08:48.349 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7002/api/Answers - null null
+2026-11-20 17:08:48.358 +03:00 [INF] Executing endpoint 'TestingPlatform.Controllers.AnswersController.GetAnswers (TestingPlatform)'
+2026-11-20 17:08:48.373 +03:00 [INF] Route matched with {action = "GetAnswers", controller = "Answers"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAnswers() on controller TestingPlatform.Controllers.AnswersController (TestingPlatform).
+2026-11-20 17:08:48.488 +03:00 [WRN] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-11-20 17:08:48.626 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Id", "a"."IsCorrect", "a"."QuestionId", "a"."Text"
+FROM "Answers" AS "a"
+2026-11-20 17:08:48.646 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[practice.Responses.Answer.AnswerResponse, TestingPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-11-20 17:08:48.654 +03:00 [INF] Executed action TestingPlatform.Controllers.AnswersController.GetAnswers (TestingPlatform) in 276.9457ms
+2026-11-20 17:08:48.654 +03:00 [INF] Executed endpoint 'TestingPlatform.Controllers.AnswersController.GetAnswers (TestingPlatform)'
+2026-11-20 17:08:48.656 +03:00 [INF] HTTP GET /api/Answers responded 200 in 300.3213 ms
+2026-11-20 17:08:48.662 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7002/api/Answers - 200 null application/json; charset=utf-8 313.7441ms
+2026-11-20 17:08:51.479 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7002/api/Questions - null null
+2026-11-20 17:08:51.482 +03:00 [INF] Executing endpoint 'practice.Controllers.QuestionsController.GetAll (TestingPlatform)'
+2026-11-20 17:08:51.486 +03:00 [INF] Route matched with {action = "GetAll", controller = "Questions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller practice.Controllers.QuestionsController (TestingPlatform).
+2026-11-20 17:08:51.489 +03:00 [INF] Получен запрос на получение всех вопросов
+2026-11-20 17:08:51.543 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "q"."Id", "q"."AnswerType", "q"."Description", "q"."IsScoring", "q"."MaxScore", "q"."Number", "q"."TestId", "q"."Text"
+FROM "Questions" AS "q"
+2026-11-20 17:08:51.547 +03:00 [INF] Из базы получено 1 вопросов
+2026-11-20 17:08:51.555 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[practice.Responses.Question.QuestionResponse, TestingPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-11-20 17:08:51.562 +03:00 [INF] Executed action practice.Controllers.QuestionsController.GetAll (TestingPlatform) in 74.5159ms
+2026-11-20 17:08:51.563 +03:00 [INF] Executed endpoint 'practice.Controllers.QuestionsController.GetAll (TestingPlatform)'
+2026-11-20 17:08:51.564 +03:00 [INF] HTTP GET /api/Questions responded 200 in 81.8166 ms
+2026-11-20 17:08:51.565 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7002/api/Questions - 200 null application/json; charset=utf-8 86.6153ms
+2026-11-20 17:08:54.111 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7002/api/Questions - null null
+2026-11-20 17:08:54.113 +03:00 [INF] Executing endpoint 'practice.Controllers.QuestionsController.GetAll (TestingPlatform)'
+2026-11-20 17:08:54.114 +03:00 [INF] Route matched with {action = "GetAll", controller = "Questions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller practice.Controllers.QuestionsController (TestingPlatform).
+2026-11-20 17:08:54.117 +03:00 [INF] Получен запрос на получение всех вопросов
+2026-11-20 17:08:54.119 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "q"."Id", "q"."AnswerType", "q"."Description", "q"."IsScoring", "q"."MaxScore", "q"."Number", "q"."TestId", "q"."Text"
+FROM "Questions" AS "q"
+2026-11-20 17:08:54.121 +03:00 [INF] Из базы получено 1 вопросов
+2026-11-20 17:08:54.122 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[practice.Responses.Question.QuestionResponse, TestingPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-11-20 17:08:54.123 +03:00 [INF] Executed action practice.Controllers.QuestionsController.GetAll (TestingPlatform) in 6.6136ms
+2026-11-20 17:08:54.123 +03:00 [INF] Executed endpoint 'practice.Controllers.QuestionsController.GetAll (TestingPlatform)'
+2026-11-20 17:08:54.124 +03:00 [INF] HTTP GET /api/Questions responded 200 in 11.4491 ms
+2026-11-20 17:08:54.125 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7002/api/Questions - 200 null application/json; charset=utf-8 14.418ms
+2026-11-20 17:08:54.777 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7002/api/Questions - null null
+2026-11-20 17:08:54.779 +03:00 [INF] Executing endpoint 'practice.Controllers.QuestionsController.GetAll (TestingPlatform)'
+2026-11-20 17:08:54.780 +03:00 [INF] Route matched with {action = "GetAll", controller = "Questions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller practice.Controllers.QuestionsController (TestingPlatform).
+2026-11-20 17:08:54.783 +03:00 [INF] Получен запрос на получение всех вопросов
+2026-11-20 17:08:54.784 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "q"."Id", "q"."AnswerType", "q"."Description", "q"."IsScoring", "q"."MaxScore", "q"."Number", "q"."TestId", "q"."Text"
+FROM "Questions" AS "q"
+2026-11-20 17:08:54.785 +03:00 [INF] Из базы получено 1 вопросов
+2026-11-20 17:08:54.786 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[practice.Responses.Question.QuestionResponse, TestingPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-11-20 17:08:54.787 +03:00 [INF] Executed action practice.Controllers.QuestionsController.GetAll (TestingPlatform) in 5.147ms
+2026-11-20 17:08:54.787 +03:00 [INF] Executed endpoint 'practice.Controllers.QuestionsController.GetAll (TestingPlatform)'
+2026-11-20 17:08:54.788 +03:00 [INF] HTTP GET /api/Questions responded 200 in 9.0681 ms
+2026-11-20 17:08:54.790 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7002/api/Questions - 200 null application/json; charset=utf-8 12.8346ms
+2026-11-20 17:08:54.984 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7002/api/Questions - null null
+2026-11-20 17:08:54.986 +03:00 [INF] Executing endpoint 'practice.Controllers.QuestionsController.GetAll (TestingPlatform)'
+2026-11-20 17:08:54.987 +03:00 [INF] Route matched with {action = "GetAll", controller = "Questions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller practice.Controllers.QuestionsController (TestingPlatform).
+2026-11-20 17:08:54.988 +03:00 [INF] Получен запрос на получение всех вопросов
+2026-11-20 17:08:54.990 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "q"."Id", "q"."AnswerType", "q"."Description", "q"."IsScoring", "q"."MaxScore", "q"."Number", "q"."TestId", "q"."Text"
+FROM "Questions" AS "q"
+2026-11-20 17:08:54.993 +03:00 [INF] Из базы получено 1 вопросов
+2026-11-20 17:08:54.993 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[practice.Responses.Question.QuestionResponse, TestingPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-11-20 17:08:54.994 +03:00 [INF] Executed action practice.Controllers.QuestionsController.GetAll (TestingPlatform) in 5.9281ms
+2026-11-20 17:08:54.995 +03:00 [INF] Executed endpoint 'practice.Controllers.QuestionsController.GetAll (TestingPlatform)'
+2026-11-20 17:08:54.995 +03:00 [INF] HTTP GET /api/Questions responded 200 in 9.0854 ms
+2026-11-20 17:08:54.996 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7002/api/Questions - 200 null application/json; charset=utf-8 12.1641ms
+2026-11-20 17:08:55.130 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7002/api/Questions - null null
+2026-11-20 17:08:55.132 +03:00 [INF] Executing endpoint 'practice.Controllers.QuestionsController.GetAll (TestingPlatform)'
+2026-11-20 17:08:55.133 +03:00 [INF] Route matched with {action = "GetAll", controller = "Questions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller practice.Controllers.QuestionsController (TestingPlatform).
+2026-11-20 17:08:55.134 +03:00 [INF] Получен запрос на получение всех вопросов
+2026-11-20 17:08:55.135 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "q"."Id", "q"."AnswerType", "q"."Description", "q"."IsScoring", "q"."MaxScore", "q"."Number", "q"."TestId", "q"."Text"
+FROM "Questions" AS "q"
+2026-11-20 17:08:55.136 +03:00 [INF] Из базы получено 1 вопросов
+2026-11-20 17:08:55.137 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[practice.Responses.Question.QuestionResponse, TestingPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-11-20 17:08:55.138 +03:00 [INF] Executed action practice.Controllers.QuestionsController.GetAll (TestingPlatform) in 4.006ms
+2026-11-20 17:08:55.139 +03:00 [INF] Executed endpoint 'practice.Controllers.QuestionsController.GetAll (TestingPlatform)'
+2026-11-20 17:08:55.140 +03:00 [INF] HTTP GET /api/Questions responded 200 in 7.7481 ms
+2026-11-20 17:08:55.141 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7002/api/Questions - 200 null application/json; charset=utf-8 10.6973ms

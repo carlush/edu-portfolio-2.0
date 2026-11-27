@@ -1,49 +1,52 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
-using practice.Requests.Answer;
-using practice.Responses.Answer;
+using practice.Requests.Attempt;
 using TestingPlatform.Application.Dtos;
 using TestingPlatform.Application.Interfaces;
+using TestingPlatform.Requests.Attempt;
 
-namespace TestingPlatform.Controllers;
+namespace practice.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class AnswersController(IAnswerRepository answerRepository, IMapper mapper) : ControllerBase
+[ProducesResponseType(StatusCodes.Status401Unauthorized)]
+[ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
+public class AttemptsController(IAttemptRepository attemptRepository, IMapper mapper) : ControllerBase
 {
-    [HttpGet]
-    public async Task<IActionResult> GetAnswers()
-    {
-        var answers = await answerRepository.GetAllAsync();
-        return Ok(mapper.Map<IEnumerable<AnswerResponse>>(answers));
-    }
-
-    [HttpGet("{id:int}")]
-    public async Task<IActionResult> GetAnswerById(int id)
-    {
-        var answer = await answerRepository.GetByIdAsync(id);
-        return Ok(mapper.Map<AnswerResponse>(answer));
-    }
-
+    /// <summary>
+    /// Начать попытку
+    /// </summary>
+    /// <returns></returns>
+    [ProducesResponseType(StatusCodes.Status201Created)]
     [HttpPost]
-    public async Task<IActionResult> CreateAnswer([FromBody] CreateAnswerRequest request)
+    [ProducesResponseType(StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> CreateAttempt(CreateAttemptRequest attempt)
     {
-        var answerDto = mapper.Map<AnswerDto>(request);
-        var answerId = await answerRepository.CreateAsync(answerDto);
-        return StatusCode(StatusCodes.Status201Created, new { Id = answerId });
+        var attemptDto = mapper.Map<AttemptDto>(attempt);
+
+        var attemptId = await attemptRepository.CreateAsync(attemptDto);
+
+        return StatusCode(StatusCodes.Status201Created, new { Id = attemptId });
     }
 
+    /// <summary>
+    /// Закончить попытку
+    /// </summary>
+    /// <returns></returns>
+    [ProducesResponseType(StatusCodes.Status201Created)]
     [HttpPut]
-    public async Task<IActionResult> UpdateAnswer([FromBody] UpdateAnswerRequest request)
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> UpdateAttempt(UpdateAttemptRequest attempt)
     {
-        await answerRepository.UpdateAsync(mapper.Map<AnswerDto>(request));
-        return NoContent();
-    }
+        var attemptDto = mapper.Map<AttemptDto>(attempt);
 
-    [HttpDelete("{id:int}")]
-    public async Task<IActionResult> DeleteAnswer(int id)
-    {
-        await answerRepository.DeleteAsync(id);
-        return NoContent();
+        await attemptRepository.UpdateAsync(attemptDto);
+
+        return StatusCode(StatusCodes.Status200OK);
     }
 }
+
+
