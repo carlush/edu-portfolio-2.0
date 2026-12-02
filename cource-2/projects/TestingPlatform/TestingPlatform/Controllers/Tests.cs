@@ -1,4 +1,6 @@
-﻿using AutoMapper;
+﻿using System.Security.Claims;
+using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using practice.Requests.Test;
 using practice.Responses.Test;
@@ -12,6 +14,16 @@ namespace TestingPlatform.Controllers;
 [Route("api/[controller]")]
 public class TestsController(ITestRepository testRepository, IMapper mapper) : ControllerBase
 {
+    [HttpGet("manage")]
+    [Authorize(Roles = "Manager")]
+    [ProducesResponseType(typeof(IEnumerable<TestResponse>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetTestsForManager([FromQuery] bool? isPublic, [FromQuery] List<int> groupIds, [FromQuery] List<int> studentIds)
+    {
+        var userId = HttpContext.User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
+        var tests = await testRepository.GetAllAsync(isPublic, groupIds, studentIds);
+
+        return Ok(mapper.Map<IEnumerable<TestResponse>>(tests));
+    }
 
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetTestById(int id)
@@ -41,5 +53,4 @@ public class TestsController(ITestRepository testRepository, IMapper mapper) : C
         await testRepository.DeleteAsync(id);
         return NoContent();
     }
-
 }
