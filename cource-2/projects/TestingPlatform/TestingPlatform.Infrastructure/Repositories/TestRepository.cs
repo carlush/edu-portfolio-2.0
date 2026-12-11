@@ -10,7 +10,6 @@ namespace TestingPlatform.Infrastructure.Repositories;
 
 public class TestRepository(AppDbContext appDbContext, IMapper mapper) : ITestRepository
 {
-
     public async Task<IEnumerable<TestDto>> GetAllAsync(bool? isPublic, List<int> groupIds, List<int> studentIds)
     {
         var tests = appDbContext.Tests
@@ -45,6 +44,28 @@ public class TestRepository(AppDbContext appDbContext, IMapper mapper) : ITestRe
             .ToListAsync();
 
         return mapper.Map<IEnumerable<TestDto>>(tests);
+    }
+
+    public async Task<TestDto> GetByIdForStudent(int id, int studentId)
+    {
+        var test = await appDbContext.Tests
+            .AsNoTracking()
+            .Where(t => t.Id == id && t.IsPublic)
+            .Where(t =>
+                t.Students.Any(s => s.Id == studentId)
+                || t.Groups.Any(g => g.Students.Any(s => s.Id == studentId))
+                || t.Courses.Any(c => c.Groups.Any(g => g.Students.Any(s => s.Id == studentId)))
+                || t.Projects.Any(p => p.Groups.Any(g => g.Students.Any(s => s.Id == studentId)))
+                || t.Directions.Any(d => d.Groups.Any(g => g.Students.Any(s => s.Id == studentId)))
+            )
+            .FirstOrDefaultAsync();
+
+        if (test == null)
+        {
+            throw new EntityNotFoundException("Тест не найден или недоступен.");
+        }
+
+        return mapper.Map<TestDto>(test);
     }
 
     public async Task<TestDto> GetByIdAsync(int id)
@@ -107,48 +128,24 @@ public class TestRepository(AppDbContext appDbContext, IMapper mapper) : ITestRe
 
     public async Task DeleteAsync(int id)
     {
-        // Пытаемся найти тест по переданному идентификатору.
-        // FirstOrDefaultAsync -- выполняет SQL-запрос SELECT с фильтром WHERE Id = id
-        // и возвращает найденный объект или null, если запись отсутствует.
         var test = await appDbContext.Tests.FirstOrDefaultAsync(test => test.Id == id);
 
-        // Проверяем, найден ли тест.
-        // Если объект не найден, выбрасываем исключение с сообщением.
         if (test == null)
         {
             throw new EntityNotFoundException("Тест не найден.");
         }
 
-        // Помечаем объект для удаления.
-        // Remove() не выполняет SQL-запрос сразу -- он только сообщает EF Core,
-        // что данный объект должен быть удален при следующем сохранении.
         appDbContext.Tests.Remove(test);
 
-        // Сохраняем изменения в базе.
-        // EF Core выполнит SQL-запрос DELETE для указанной записи.
         await appDbContext.SaveChangesAsync();
     }
 
     public async Task<IEnumerable<TestDto>> GetTopRecentAsync(int count = 5)
     {
-        // Формируем запрос к таблице Tests.
-        // AsNoTracking() - отключаем отслеживание изменений, 
-        // так как данные нужны только для чтения (ускоряет выполнение запроса).
         var tests = await appDbContext.Tests.AsNoTracking()
-
-            // OrderByDescending - сортируем тесты по дате публикации (от новых к старым).
-            // Самые свежие тесты окажутся первыми.
             .OrderByDescending(t => t.PublishedAt)
-
-            // ThenByDescending - дополнительная сортировка по Id.
-            // Используется, если PublishedAt совпадает (чтобы новые записи шли раньше).
             .ThenByDescending(t => t.Id)
-
-            // Take(count) - берём только указанное количество записей (по умолчанию 5).
-            // Это эквивалент SQL-запроса с LIMIT или TOP.
             .Take(count)
-
-            // ToListAsync() - выполняем запрос к базе данных и получаем результаты в виде списка.
             .ToListAsync();
 
         return mapper.Map<IEnumerable<TestDto>>(tests);
@@ -161,24 +158,14 @@ public class TestRepository(AppDbContext appDbContext, IMapper mapper) : ITestRe
 
     private async Task RefreshPublicationStatusesAsync()
     {
-        // Получаем текущее время в формате UTC (универсальное время).
-        // Оно используется для проверки времени публикации и дедлайна.
         var now = DateTimeOffset.UtcNow;
 
-        // === 1) Опубликовать всё, что должно стать публичным ===
-        // Загружаем из базы тесты, которые пока не опубликованы (IsPublic == false),
-        // но имеют время публикации (PublishedAt) или дедлайн (Deadline).
         var publishCandidates = await appDbContext.Tests
-            .AsNoTracking() // отключаем отслеживание, т.к. данные только читаются
+            .AsNoTracking()
             .Where(t => !t.IsPublic && (t.PublishedAt != null || t.Deadline != null))
-            // Выбираем только нужные поля, чтобы не грузить весь объект.
             .Select(t => new { t.Id, t.PublishedAt, t.Deadline })
             .ToListAsync();
 
-        // Отбираем Id тех тестов, которые нужно сделать публичными:
-        // - У теста есть дата публикации (PublishedAt)
-        // - Дата публикации уже наступила (<= now)
-        // - Дедлайн отсутствует или ещё не наступил
         var toPublishIds = publishCandidates
             .Where(x => x.PublishedAt != null
                         && x.PublishedAt <= now
@@ -186,33 +173,23 @@ public class TestRepository(AppDbContext appDbContext, IMapper mapper) : ITestRe
             .Select(x => x.Id)
             .ToList();
 
-        // Если есть такие тесты -- обновляем их свойство IsPublic = true.
-        // ExecuteUpdateAsync -- выполняет массовое обновление напрямую в БД (без загрузки объектов в память).
         if (toPublishIds.Count > 0)
             await appDbContext.Tests
                 .Where(t => toPublishIds.Contains(t.Id))
                 .ExecuteUpdateAsync(s => s.SetProperty(t => t.IsPublic, true));
 
-        // === 2) Снять с публикации, если не задана дата или дедлайн истёк ===
-        // Загружаем тесты, которые сейчас публичные,
-        // но у них нет даты публикации (PublishedAt == null)
-        // или есть дедлайн (Deadline != null).
         var unpublishCandidates = await appDbContext.Tests
             .AsNoTracking()
             .Where(t => t.IsPublic && (t.PublishedAt == null || t.Deadline != null))
             .Select(t => new { t.Id, t.PublishedAt, t.Deadline })
             .ToListAsync();
 
-        // Отбираем Id тех тестов, которые нужно снять с публикации:
-        // - Нет даты публикации (PublishedAt == null)
-        // - Или дедлайн задан и уже наступил (Deadline <= now)
         var toUnpublishIds = unpublishCandidates
             .Where(x => x.PublishedAt == null
                         || (x.Deadline != null && x.Deadline <= now))
             .Select(x => x.Id)
             .ToList();
 
-        // Если есть тесты, которые нужно скрыть -- обновляем свойство IsPublic = false.
         if (toUnpublishIds.Count > 0)
             await appDbContext.Tests
                 .Where(t => toUnpublishIds.Contains(t.Id))
@@ -221,36 +198,26 @@ public class TestRepository(AppDbContext appDbContext, IMapper mapper) : ITestRe
 
     private async Task UpdateMembersTest(Test test, TestDto testDto)
     {
-        // Получаем идентификаторы связанных сущностей из DTO.
-        // Select -- выбираем Id, Where -- фильтруем только положительные, Distinct -- убираем дубли.
-        // Если коллекция отсутствует, возвращаем пустой массив (Array.Empty<int>()).
         var studentIds = testDto.Students?.Select(x => x.Id).Where(id => id > 0).Distinct().ToArray() ?? Array.Empty<int>();
         var groupIds = testDto.Groups?.Select(x => x.Id).Where(id => id > 0).Distinct().ToArray() ?? Array.Empty<int>();
         var courseIds = testDto.Courses?.Select(x => x.Id).Where(id => id > 0).Distinct().ToArray() ?? Array.Empty<int>();
         var directionIds = testDto.Directions?.Select(x => x.Id).Where(id => id > 0).Distinct().ToArray() ?? Array.Empty<int>();
         var projectIds = testDto.Projects?.Select(x => x.Id).Where(id => id > 0).Distinct().ToArray() ?? Array.Empty<int>();
 
-        // Если сущность Test не отслеживается контекстом (Detached),
-        // прикрепляем её вручную, чтобы EF Core мог работать с навигационными свойствами.
         if (appDbContext.Entry(test).State == EntityState.Detached)
             appDbContext.Attach(test);
 
-        // === Работа со студентами ===
-        // Загружаем коллекцию Students, очищаем текущие связи и добавляем новые.
         await appDbContext.Entry(test).Collection(t => t.Students).LoadAsync();
         test.Students.Clear();
         if (studentIds.Length > 0)
         {
-            // Загружаем студентов по их Id (WHERE Id IN (...))
             var students = await appDbContext.Students
                 .Where(s => studentIds.Contains(s.Id))
                 .ToListAsync();
-            // Добавляем студентов к тесту.
             foreach (var s in students)
                 test.Students.Add(s);
         }
 
-        // === Работа с группами ===
         await appDbContext.Entry(test).Collection(t => t.Groups).LoadAsync();
         test.Groups.Clear();
         if (groupIds.Length > 0)
@@ -262,7 +229,6 @@ public class TestRepository(AppDbContext appDbContext, IMapper mapper) : ITestRe
                 test.Groups.Add(g);
         }
 
-        // === Работа с курсами ===
         await appDbContext.Entry(test).Collection(t => t.Courses).LoadAsync();
         test.Courses.Clear();
         if (courseIds.Length > 0)
@@ -274,7 +240,6 @@ public class TestRepository(AppDbContext appDbContext, IMapper mapper) : ITestRe
                 test.Courses.Add(c);
         }
 
-        // === Работа с направлениями ===
         await appDbContext.Entry(test).Collection(t => t.Directions).LoadAsync();
         test.Directions.Clear();
         if (directionIds.Length > 0)
@@ -286,7 +251,6 @@ public class TestRepository(AppDbContext appDbContext, IMapper mapper) : ITestRe
                 test.Directions.Add(d);
         }
 
-        // === Работа с проектами ===
         await appDbContext.Entry(test).Collection(t => t.Projects).LoadAsync();
         test.Projects.Clear();
         if (projectIds.Length > 0)
@@ -302,12 +266,12 @@ public class TestRepository(AppDbContext appDbContext, IMapper mapper) : ITestRe
     public async Task<IEnumerable<object>> GetTestCountByTypeAsync()
     {
         return await appDbContext.Tests
-            .AsNoTracking()                 // Чтение без отслеживания - быстрее и экономнее по памяти
-            .GroupBy(t => t.Type)           // GroupBy: группируем тесты по полю Type
-            .Select(g => new                // Select: проекция каждой группы в анонимный объект
+            .AsNoTracking()
+            .GroupBy(t => t.Type)
+            .Select(g => new
             {
-                Type = g.Key,               // g.Key -- общий ключ группы (значение Type)
-                Count = g.Count()           // Count: агрегат -- количество элементов в группе
+                Type = g.Key,
+                Count = g.Count()
             })
             .ToListAsync();
     }
@@ -319,11 +283,10 @@ public class TestRepository(AppDbContext appDbContext, IMapper mapper) : ITestRe
             .Select(c => new
             {
                 Course = c.Name,
-                // Average: среднее по времени прохождения и проходному баллу
                 AvgDuration = c.Tests.Average(t => (double?)t.DurationMinutes) ?? 0,
                 AvgPassingScore = c.Tests.Average(t => (double?)t.PassingScore) ?? 0
             })
-            .ToListAsync();                 // Выполнение запроса
+            .ToListAsync();
     }
 
     public async Task<IEnumerable<object>> GetDirectionAveragesAsync()
@@ -336,7 +299,7 @@ public class TestRepository(AppDbContext appDbContext, IMapper mapper) : ITestRe
                 AvgPassingScore = d.Tests.Average(t => (double?)t.PassingScore) ?? 0,
                 AvgDuration = d.Tests.Average(t => (double?)t.DurationMinutes) ?? 0
             })
-            .OrderByDescending(x => x.AvgPassingScore) // OrderByDescending: сортировка по убыванию среднего балла
+            .OrderByDescending(x => x.AvgPassingScore)
             .ToListAsync();
     }
 
@@ -344,60 +307,42 @@ public class TestRepository(AppDbContext appDbContext, IMapper mapper) : ITestRe
     {
         return await appDbContext.Tests
             .AsNoTracking()
-            .Where(t => t.PublishedAt != default)                 // Where: фильтруем только тесты с валидной датой публикации
-            .GroupBy(t => new                                     // GroupBy: составной ключ = (IsPublic, Год, Месяц)
+            .Where(t => t.PublishedAt != default)
+            .GroupBy(t => new
             {
                 t.IsPublic,
                 Year = t.PublishedAt.Year,
                 Month = t.PublishedAt.Month
             })
-            .Select(g => new                                      // Select: агрегируем размеры групп
+            .Select(g => new
             {
                 g.Key.IsPublic,
                 g.Key.Year,
                 g.Key.Month,
-                Count = g.Count()                                 // Count: размер группы
+                Count = g.Count()
             })
-            .OrderBy(x => x.Year)                                 // OrderBy / ThenBy: сортируем по времени
+            .OrderBy(x => x.Year)
             .ThenBy(x => x.Month)
-            .ThenByDescending(x => x.IsPublic)                    // В пределах месяца сначала публичные
-            .ToListAsync();                                       // Выполнение запроса
+            .ThenByDescending(x => x.IsPublic)
+            .ToListAsync();
     }
 
     public async Task<IEnumerable<object>> GetTopGroupsByTestCountAsync(int top = 10)
     {
         return await appDbContext.Tests
             .AsNoTracking()
-            // SelectMany -- используется для «расплющивания» вложенных коллекций.
-            // У нас у каждого теста (t) есть коллекция групп (t.Groups).
-            // Вместо того чтобы получить список тестов, где внутри у каждого -- список групп,
-            // SelectMany превращает всё это в один общий поток объектов:
-            //   [Test1, GroupA], [Test1, GroupB], [Test2, GroupA], [Test3, GroupC] и т.д.
-            // То есть каждая пара «тест-группа» становится отдельной строкой результирующего набора.
             .SelectMany(t => t.Groups.Select(g => new
             {
                 Group = g.Name,
                 TestId = t.Id
             }))
-
-            // GroupBy -- группируем полученные пары по названию группы.
-            // Теперь каждая группа (g.Key) содержит все тесты, к которым она относится.
             .GroupBy(x => x.Group)
-
-            // Select -- для каждой группы считаем количество уникальных тестов.
-            // g.Select(x => x.TestId) -- берём все Id тестов этой группы.
-            // Distinct -- удаляем возможные дубликаты.
-            // Count -- получаем итоговое количество тестов в группе.
             .Select(g => new
             {
                 Group = g.Key,
                 TestCount = g.Select(x => x.TestId).Distinct().Count()
             })
-
-            // OrderByDescending -- сортируем группы по количеству тестов (от большего к меньшему).
             .OrderByDescending(x => x.TestCount)
-
-            // Take -- оставляем только первые N записей (по умолчанию top = 10).
             .Take(top)
             .ToListAsync();
     }

@@ -1,5 +1,4 @@
 ﻿using TestingPlatform.Domain.Enums;
-
 namespace TestingPlatform.Domain.Models;
 
 /// <summary>
@@ -56,4 +55,8 @@ public class User
     /// Если роль студент - должна быть запись в таблице Student
     /// </summary>
     public Student? Student { get; set; }
+
+    //TODO: практика
+    public List<RefreshToken> RefreshTokens { get; set; }
 }
+

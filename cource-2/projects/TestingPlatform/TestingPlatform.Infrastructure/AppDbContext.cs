@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using TestingPlatform.Domain.Models;
+using System.Reflection.Emit;
 using TestingPlatform.Domain.Enums;
+using TestingPlatform.Domain.Models;
 
 namespace TestingPlatform.Migrations;
 
@@ -22,6 +23,7 @@ public class AppDbContext : DbContext
     public DbSet<UserSelectedOption> UserSelectedOptions => Set<UserSelectedOption>();
     public DbSet<UserTextAnswer> UserTextAnswers => Set<UserTextAnswer>();
     public DbSet<TestResult> TestResults => Set<TestResult>();
+    public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -43,6 +45,15 @@ public class AppDbContext : DbContext
              .WithOne(s => s.User)
              .HasForeignKey<Student>(s => s.UserId)
              .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        b.Entity<RefreshToken>(e =>
+        {
+            e.HasIndex(rt => rt.TokenHash);
+
+            e.HasOne(rt => rt.User)
+             .WithMany(u => u.RefreshTokens)
+             .HasForeignKey(rt => rt.UserId);
         });
 
         b.Entity<Student>(e =>
@@ -185,5 +196,19 @@ public class AppDbContext : DbContext
         b.Entity<Project>().HasData(
             new Project { Id = 1, Name = "Проект A" },
             new Project { Id = 2, Name = "Проект B" });
+        b.Entity<User>().HasData(
+    new User
+    {
+        Id = 100,
+        FirstName = "Иван",
+        MiddleName = "Иванович",
+        LastName = "Иванов",
+        Login = "manager",
+        Email = "manager@local",
+        PasswordHash = "$2a$11$pThhbbceEToQ9dK9L/7yo.hZ/hi6Kg4mlXa5Z0X8T3OF61O0wHGUW", // manager
+        Role = UserRole.Manager,
+        CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, DateTimeKind.Utc)
+    }
+);
     }
 }

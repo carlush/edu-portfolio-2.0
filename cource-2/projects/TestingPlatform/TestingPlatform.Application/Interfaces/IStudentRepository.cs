@@ -16,7 +16,7 @@ public interface IStudentRepository
     /// <param name="id">Идентификатор студента.</param>
     /// <returns>Студент.</returns>
     Task<StudentDto> GetByIdAsync(int id);
-
+    Task<StudentDto?> GetStudentByUserId(int userId);
     /// <summary>
     /// Добавить нового студента.
     /// </summary>

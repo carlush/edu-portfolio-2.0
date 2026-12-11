@@ -1,52 +1,62 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using practice.Requests.Attempt;
+using practice.Requests.Answer;
 using TestingPlatform.Application.Dtos;
 using TestingPlatform.Application.Interfaces;
-using TestingPlatform.Requests.Attempt;
 
 namespace practice.Controllers;
 
+//TODO: практика, реализован контроллер ответов (репозиторий был создан ранее)
 [ApiController]
 [Route("api/[controller]")]
 [ProducesResponseType(StatusCodes.Status401Unauthorized)]
 [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
-public class AttemptsController(IAttemptRepository attemptRepository, IMapper mapper) : ControllerBase
+[Authorize(Roles = "Manager")]
+public class AnswerController(IAnswerRepository answerRepository, IMapper mapper) : ControllerBase
 {
     /// <summary>
-    /// Начать попытку
+    /// Создать ответ на вопрос
     /// </summary>
+    /// <param name="answer">Модель создания ответа</param>
     /// <returns></returns>
-    [ProducesResponseType(StatusCodes.Status201Created)]
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
-    [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> CreateAttempt(CreateAttemptRequest attempt)
+    // [Authorize(Roles = "Manager")]
+    public async Task<IActionResult> CreateAnswer(CreateAnswerRequest answer)
     {
-        var attemptDto = mapper.Map<AttemptDto>(attempt);
+        var answerId = await answerRepository.CreateAsync(mapper.Map<AnswerDto>(answer));
 
-        var attemptId = await attemptRepository.CreateAsync(attemptDto);
-
-        return StatusCode(StatusCodes.Status201Created, new { Id = attemptId });
+        return StatusCode(StatusCodes.Status201Created, new { Id = answerId });
     }
 
     /// <summary>
-    /// Закончить попытку
+    /// Обновить ответ на вопрос
     /// </summary>
+    /// <param name="answer">Модель обновления ответа</param>
     /// <returns></returns>
-    [ProducesResponseType(StatusCodes.Status201Created)]
     [HttpPut]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> UpdateAttempt(UpdateAttemptRequest attempt)
+    public async Task<IActionResult> UpdateAnswer(UpdateAnswerRequest answer)
     {
-        var attemptDto = mapper.Map<AttemptDto>(attempt);
+        await answerRepository.UpdateAsync(mapper.Map<AnswerDto>(answer));
 
-        await attemptRepository.UpdateAsync(attemptDto);
+        return NoContent();
+    }
 
-        return StatusCode(StatusCodes.Status200OK);
+    /// <summary>
+    /// Удалить ответ на вопрос
+    /// </summary>
+    /// <param name="id">Идентификатор ответа.</param>
+    /// <returns></returns>
+    [HttpDelete("{id:int}")]
+    [Authorize(Roles = "Manager")]
+    public async Task<IActionResult> DeleteAnswer(int id)
+    {
+        await answerRepository.DeleteAsync(id);
+
+        return NoContent();
     }
 }
-
 

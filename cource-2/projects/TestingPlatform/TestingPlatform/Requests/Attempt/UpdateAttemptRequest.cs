@@ -7,10 +7,6 @@ public class UpdateAttemptRequest
     /// </summary>
     public int Id { get; set; }
 
-    /// <summary>
-    /// Идентификатор студента
-    /// </summary>
-    public int StudentId { get; set; }
+    // удалили поле StudentId
 }
-
 

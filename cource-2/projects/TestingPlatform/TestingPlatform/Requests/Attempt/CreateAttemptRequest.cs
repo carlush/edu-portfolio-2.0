@@ -1,4 +1,4 @@
-﻿namespace TestingPlatform.Requests.Attempt;
+﻿namespace practice.Requests.Attempt;
 
 /// <summary>
 /// Модель начала попытки
@@ -10,9 +10,6 @@ public class CreateAttemptRequest
     /// </summary>
     public int TestId { get; set; }
 
-    //TODO: удалить после добавления авторизации
-    /// <summary>
-    /// [Временно (после добавления авторизации будет удален)] Идентификатор студента
-    /// </summary>
-    public int StudentId { get; set; }
+    // удалили поле StudentId
 }
+

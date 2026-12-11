@@ -2,11 +2,11 @@
 using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using practice.Extensions;
 using practice.Requests.Test;
 using practice.Responses.Test;
 using TestingPlatform.Application.Dtos;
 using TestingPlatform.Application.Interfaces;
-using TestingPlatform.Infrastructure.Repositories;
 
 namespace TestingPlatform.Controllers;
 
@@ -25,10 +25,41 @@ public class TestsController(ITestRepository testRepository, IMapper mapper) : C
         return Ok(mapper.Map<IEnumerable<TestResponse>>(tests));
     }
 
+    /// <summary>
+    /// Получить список тестов (для студента)
+    /// </summary>
+    [HttpGet("available")]
+    [ProducesResponseType(typeof(IEnumerable<TestResponse>), StatusCodes.Status200OK)]
+    [Authorize(Roles = "Student")]
+    public async Task<IActionResult> GetTestsForStudent()
+    {
+        var studentId = HttpContext.TryGetUserId();
+
+        var tests = await testRepository.GetAllForStudent(studentId);
+
+        return Ok(mapper.Map<IEnumerable<TestResponse>>(tests));
+    }
+
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetTestById(int id)
     {
         var test = await testRepository.GetByIdAsync(id);
+        return Ok(mapper.Map<TestResponse>(test));
+    }
+
+    /// <summary>
+    /// Получить тест по id (для студента)
+    /// </summary>
+    [HttpGet("available/{id:int}")]
+    [ProducesResponseType(typeof(TestResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [Authorize(Roles = "Student")]
+    public async Task<IActionResult> GetTestForStudentById(int id)
+    {
+        var studentId = HttpContext.TryGetUserId();
+
+        var test = await testRepository.GetByIdForStudent(id, studentId);
+
         return Ok(mapper.Map<TestResponse>(test));
     }
 

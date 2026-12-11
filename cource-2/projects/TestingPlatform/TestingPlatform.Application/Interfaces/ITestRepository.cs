@@ -21,6 +21,14 @@ public interface ITestRepository
     Task<IEnumerable<TestDto>> GetAllForStudent(int studentId);
 
     /// <summary>
+    /// Получить тест по идентификатору для студента.
+    /// </summary>
+    /// <param name="id">Идентификатор теста.</param>
+    /// <param name="studentId">Идентификатор студента.</param>
+    /// <returns>Тест.</returns>
+    Task<TestDto> GetByIdForStudent(int id, int studentId);
+
+    /// <summary>
     /// Получить тест по идентификатору.
     /// </summary>
     /// <param name="id">Идентификатор теста.</param>
@@ -45,6 +53,7 @@ public interface ITestRepository
     /// </summary>
     /// <param name="id">Идентификатор теста.</param>
     Task DeleteAsync(int id);
+
     /// <summary>
     ///  Получение количества тестов по типам тестов.
     /// </summary>
@@ -71,4 +80,3 @@ public interface ITestRepository
     /// <param name="top">Количество записей в топе (по умолчанию 10)</param>
     Task<IEnumerable<object>> GetTopGroupsByTestCountAsync(int top = 10);
 }
-

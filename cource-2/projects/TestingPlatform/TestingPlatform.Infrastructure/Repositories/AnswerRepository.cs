@@ -50,13 +50,14 @@ public class AnswerRepository(AppDbContext appDbContext, IMapper mapper) : IAnsw
 
         await appDbContext.SaveChangesAsync();
     }
-
-    public async Task DeleteAsync(int id)
+    public async Task DeleteAsync(int answerId)
     {
-        var answer = await appDbContext.Answers.FirstOrDefaultAsync(a => a.Id == id);
+        var answer = await appDbContext.Answers.FirstOrDefaultAsync(answer => answer.Id == answerId);
 
         if (answer == null)
+        {
             throw new EntityNotFoundException("Ответ не найден.");
+        }
 
         appDbContext.Answers.Remove(answer);
         await appDbContext.SaveChangesAsync();

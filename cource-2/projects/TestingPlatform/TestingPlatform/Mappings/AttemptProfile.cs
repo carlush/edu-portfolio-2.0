@@ -1,7 +1,6 @@
 ﻿using AutoMapper;
 using practice.Requests.Attempt;
 using TestingPlatform.Application.Dtos;
-using TestingPlatform.Requests.Attempt;
 
 namespace practice.Mappings;
 
