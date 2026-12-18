@@ -11,5 +11,7 @@ public class StudentDto
     public int? EducationScore { get; set; }
     public int? AdditionalActivityScore { get; set; }
     public int? OtherScore { get; set; }
+    //TODO: практика, добавлено поле для хранения пути картинки
+    public string? AvatarPath { get; set; }
 }
 

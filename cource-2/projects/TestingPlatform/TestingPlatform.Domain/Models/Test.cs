@@ -12,7 +12,7 @@ public class Test
     public DateTime PublishedAt { get; set; }
     public DateTime Deadline { get; set; }
     public int? DurationMinutes { get; set; }
-    public bool IsPublic { get; set; }
+    public bool IsPublic { get; set; } 
     public int? PassingScore { get; set; }
     public int? MaxAttempts { get; set; }
     public List<Question> Questions { get; set; } = new();

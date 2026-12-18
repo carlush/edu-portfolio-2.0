@@ -35,5 +35,13 @@ public interface IStudentRepository
     /// </summary>
     /// <param name="id">Идентификатор студента.</param>
     Task DeleteAsync(int id);
+    //TODO: практика, добавили метод обновления аватара
+    /// <summary>
+    /// Обновить аватар студента.
+    /// </summary>
+    /// <param name="studentDto">Модель обновления студента.</param>
+    Task UpdateAvatarAsync(StudentDto studentDto);
+
+
 }
 

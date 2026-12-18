@@ -25,7 +25,7 @@ public class AttemptRepository(AppDbContext appDbContext, IMapper mapper, ITestR
         if (student == null)
             throw new EntityNotFoundException("Студент не найден.");
 
-        // ошибка, если тест не опубликован
+        // ошибка, если тест не опубликован 
         if (!test.IsPublic)
             throw new InvalidOperationException("Тест не доступен");
 

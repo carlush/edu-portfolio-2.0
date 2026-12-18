@@ -11,6 +11,7 @@ using System.Text;
 using TestingPlatform.Application.Interfaces;
 using TestingPlatform.Infrastructure.Repositories;
 using TestingPlatform.Migrations;
+using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -72,7 +73,7 @@ builder.Services.AddScoped<IAttemptRepository, AttemptRepository>();
 builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 builder.Services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
 builder.Services.AddScoped<IStudentAnswerRepository, StudentAnswerRepository>();
-
+builder.Services.AddScoped<ITestResultsRepository, TestResultsRepository>();
 
 
 var jwtSection = builder.Configuration.GetSection("Jwt");
@@ -133,6 +134,13 @@ if (app.Environment.IsDevelopment())
 
 app.UseSerilogRequestLogging();
 app.UseMiddleware<ExceptionMiddleware>();
+
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(Path.Combine(builder.Environment.ContentRootPath, "Uploads")),
+    RequestPath = "/uploads"
+});
+
 app.UseAuthentication();
 app.UseAuthorization();
 

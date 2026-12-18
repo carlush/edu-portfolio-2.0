@@ -1,4 +1,5 @@
 ﻿namespace TestingPlatform.Responses.Student;
+
 public class StudentResponse
 {
     /// <summary>
@@ -40,4 +41,11 @@ public class StudentResponse
     /// Ссылка на профиль VK
     /// </summary>
     public string VkProfileLink { get; set; }
+
+    //TODO: практика, добавлено поле для хранения пути до картинки
+    /// <summary>
+    /// Путь до картинки
+    /// </summary>
+    public string? AvatarPath { get; set; }
 }
+
